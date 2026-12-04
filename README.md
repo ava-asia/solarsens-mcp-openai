@@ -3,7 +3,7 @@
 SolarSENS is the solar monitoring platform of AVA. This repository holds the
 plugin package that AVA submits to the ChatGPT plugin directory. It gives
 ChatGPT read-only access to the solar Plants that your SolarSENS account can
-see, five Skills that guide common checks, and a setup Skill that ChatGPT
+see, six Skills that guide common checks, and a setup Skill that ChatGPT
 runs after install.
 
 ## What the package contains
@@ -12,8 +12,9 @@ runs after install.
   `extensions["com.openai"]`, the review test cases, and the release notes.
 - `mcp.json`: one remote MCP server, `https://ops.solarsens.co/mcp`, over
   Streamable HTTP with OAuth and dynamic client registration.
-- `skills/`: six Skills. Plant performance review, string fault review, daily
-  portfolio check, alarm triage, missing value check, and setup. The manifest
+- `skills/`: seven Skills. Plant performance review, string fault review, daily
+  portfolio check, alarm triage, missing value check, suspect value review, and
+  setup. The manifest
   names setup as `onboardingSkill`.
 - `assets/solarsens.png`: the logo.
 

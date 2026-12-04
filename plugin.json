@@ -22,7 +22,7 @@
           "Read"
         ],
         "displayName": "SolarSENS",
-        "longDescription": "Connect SolarSENS to find the solar Plants your account can access, inspect Plant details, devices, and alarms, and read daily performance and monitoring data. Five Skills give guided checks: Plant performance review, string fault review, daily portfolio check, alarm triage, and missing value check. A setup Skill checks your sign-in and Plant access and suggests where to start. Sign in through Cloudflare using an allowed email; a first connection can link it to your existing SolarSENS account. Access follows your account permissions. The plugin is read-only and cannot control equipment, acknowledge alarms, or create work orders.",
+        "longDescription": "Connect SolarSENS to find the solar Plants your account can access, inspect Plant details, devices, and alarms, and read daily performance and monitoring data. Six Skills give guided checks: Plant performance review, string fault review, daily portfolio check, alarm triage, missing value check, and suspect value review. A setup Skill checks your sign-in and Plant access and suggests where to start. Sign in through Cloudflare using an allowed email; a first connection can link it to your existing SolarSENS account. Access follows your account permissions. The plugin is read-only and cannot control equipment, acknowledge alarms, or create work orders.",
         "shortDescription": "Read-only solar monitoring",
         "websiteURL": "https://ai.solarsens.co/",
         "logo": "./assets/solarsens.png",
@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "When a device key has no points, SolarSENS lists the device keys and suggests a matching spelling. The alarm and missing value Skills show how to use this result."
+        "release_notes": "New suspect value review Skill: traces a value that looks impossible, such as power before sunrise, to the Plant, device, and telemetry key it comes from. The portfolio site overview can now choose columns, sort, and limit rows, and device type names match without letter case. Device telemetry defaults to hourly rows and can read a time window of the day, such as 11:00 to 12:00 at 5-minute steps."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.15"
+  "version": "0.1.16"
 }
