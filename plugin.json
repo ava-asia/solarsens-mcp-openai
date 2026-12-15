@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "New suspect value review Skill: traces a value that looks impossible, such as power before sunrise, to the Plant, device, and telemetry key it comes from. The portfolio site overview can now choose columns, sort, and limit rows, and device type names match without letter case. Device telemetry defaults to hourly rows and can read a time window of the day, such as 11:00 to 12:00 at 5-minute steps."
+        "release_notes": "The daily portfolio check now screens offline Plants, offline or faulted inverters, and offline meters from the site overview, and reads each flagged Plant's inverters, meters, and string disconnections. Tool descriptions now name the site overview status columns, say when device type is required, and point to daily performance for availability. The site overview can sort by a count, such as offline inverters."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.16"
+  "version": "0.1.17"
 }
