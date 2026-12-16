@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The daily portfolio check now screens offline Plants, offline or faulted inverters, and offline meters from the site overview, and reads each flagged Plant's inverters, meters, and string disconnections. Tool descriptions now name the site overview status columns, say when device type is required, and point to daily performance for availability. The site overview can sort by a count, such as offline inverters."
+        "release_notes": "The daily portfolio check now reads live disconnected strings for all selected Plants in one call, and names the strings only for flagged Plants. The portfolio dashboard has a disconnected strings view with each Plant's strings counted by state."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.17"
+  "version": "0.1.18"
 }
