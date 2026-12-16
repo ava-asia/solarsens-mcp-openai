@@ -10,7 +10,10 @@
             "type": "oauth",
             "authorizationUrl": "https://avaasia.cloudflareaccess.com/cdn-cgi/access/oauth/authorization",
             "tokenUrl": "https://avaasia.cloudflareaccess.com/cdn-cgi/access/oauth/token",
-            "registrationUrl": "https://avaasia.cloudflareaccess.com/cdn-cgi/access/oauth/registration"
+            "registrationUrl": "https://avaasia.cloudflareaccess.com/cdn-cgi/access/oauth/registration",
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }
