@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The daily portfolio check reads all selected Plants in one call. It does not split the Plants into groups. When a request is too large, the assistant gets a clear error and does not try again with the same request."
+        "release_notes": "The daily portfolio check makes fewer calls. It asks again only for Plants with a different local date. A Plant with no data for the date shows as no data."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.20"
+  "version": "0.1.21"
 }
