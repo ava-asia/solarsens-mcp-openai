@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The manual download and GitHub package now specify dynamic OAuth client registration. The plugin can send automatic problem reports to SolarSENS engineers."
+        "release_notes": "The daily portfolio check reads all selected Plants in one call. It does not split the Plants into groups. When a request is too large, the assistant gets a clear error and does not try again with the same request."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.19"
+  "version": "0.1.20"
 }
