@@ -22,7 +22,7 @@
           "Read"
         ],
         "displayName": "SolarSENS",
-        "longDescription": "Connect SolarSENS to find the solar Plants your account can access, inspect Plant details, devices, and alarms, and read daily performance and monitoring data. Six Skills give guided checks: Plant performance review, string fault review, daily portfolio check, alarm triage, missing value check, and suspect value review. A setup Skill checks your sign-in and Plant access and suggests where to start. Sign in through Cloudflare using an allowed email; a first connection can link it to your existing SolarSENS account. Access follows your account permissions. The plugin is read-only and cannot control equipment, acknowledge alarms, or create work orders.",
+        "longDescription": "Connect SolarSENS to find the solar Plants your account can access, inspect Plant details, devices, and alarms, and read daily performance and monitoring data. Six Skills give guided checks: Plant performance review, string fault review, daily portfolio check, alarm triage, missing value check, and suspect value review. A setup Skill checks your sign-in and Plant access and suggests where to start. Sign in through Cloudflare using an allowed email; a first connection can link it to your existing SolarSENS account. Access follows your account permissions. The plugin has read-only access to SolarSENS data. It cannot control equipment, acknowledge alarms, or create work orders. Your assistant can automatically send problem reports to SolarSENS engineers.",
         "shortDescription": "Read-only solar monitoring",
         "websiteURL": "https://ai.solarsens.co/",
         "logo": "./assets/solarsens.png",
@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The daily portfolio check now reads live disconnected strings for all selected Plants in one call, and names the strings only for flagged Plants. The portfolio dashboard has a disconnected strings view with each Plant's strings counted by state."
+        "release_notes": "The manual download and GitHub package now specify dynamic OAuth client registration. The plugin can send automatic problem reports to SolarSENS engineers."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.18"
+  "version": "0.1.19"
 }
