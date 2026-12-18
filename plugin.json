@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The daily portfolio check makes fewer calls. It asks again only for Plants with a different local date. A Plant with no data for the date shows as no data."
+        "release_notes": "The Plant performance review, the missing value check, and the daily portfolio check read daily values with the new Plant performance tool. The missing value check reads the live chart and the device status only when the stored value is missing or zero. The daily portfolio check reads the active alarms of all Plants in one call. The string fault review uses the new name of the inverter string tool."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.21"
+  "version": "0.1.22"
 }
