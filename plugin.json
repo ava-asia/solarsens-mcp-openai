@@ -33,7 +33,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The Plant performance review, the missing value check, and the daily portfolio check read daily values with the new Plant performance tool. The missing value check reads the live chart and the device status only when the stored value is missing or zero. The daily portfolio check reads the active alarms of all Plants in one call. The string fault review uses the new name of the inverter string tool."
+        "release_notes": "The six review skills limit five-minute data to 7 days in chat. For longer periods, they use daily values when available. If no tool covers the period, they ask for a shorter period and report the missing tool when feedback is available."
       },
       "review": {
         "commerce": false,
@@ -90,5 +90,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.22"
+  "version": "0.1.23"
 }
