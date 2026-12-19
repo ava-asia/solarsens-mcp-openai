@@ -5,7 +5,7 @@
     "name": "AVA Asia Pte. Ltd.",
     "url": "https://ai.solarsens.co/"
   },
-  "description": "Read-only access to authorized SolarSENS Plants and monitoring data.",
+  "description": "Read authorized SolarSENS Plants and monitoring data, and export DataHub files.",
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",
@@ -19,11 +19,12 @@
         "category": "Data & Analytics",
         "capabilities": [
           "Interactive",
-          "Read"
+          "Read",
+          "Write"
         ],
         "displayName": "SolarSENS",
-        "longDescription": "Connect SolarSENS to find the solar Plants your account can access, inspect Plant details, devices, and alarms, and read daily performance and monitoring data. Six Skills give guided checks: Plant performance review, string fault review, daily portfolio check, alarm triage, missing value check, and suspect value review. A setup Skill checks your sign-in and Plant access and suggests where to start. Sign in through Cloudflare using an allowed email; a first connection can link it to your existing SolarSENS account. Access follows your account permissions. The plugin has read-only access to SolarSENS data. It cannot control equipment, acknowledge alarms, or create work orders. Your assistant can automatically send problem reports to SolarSENS engineers.",
-        "shortDescription": "Read-only solar monitoring",
+        "longDescription": "Connect SolarSENS to find the solar Plants your account can access, inspect Plant details, devices, and alarms, and read daily performance and monitoring data. Six Skills give guided checks: Plant performance review, string fault review, daily portfolio check, alarm triage, missing value check, and suspect value review. A setup Skill checks your sign-in and Plant access and suggests where to start. You can also export granular DataHub data for up to 31 days to an Excel file. The export starts a job in SolarSENS and gives a download link that is valid for 24 hours. Your AI app can ask to receive a notification when the export is complete. Sign in through Cloudflare using an allowed email; a first connection can link it to your existing SolarSENS account. Access follows your account permissions. The plugin cannot change SolarSENS records, control equipment, acknowledge alarms, or create work orders. Your assistant can automatically send problem reports to SolarSENS engineers.",
+        "shortDescription": "Solar monitoring and export",
         "websiteURL": "https://ai.solarsens.co/",
         "logo": "./assets/solarsens.png",
         "composerIcon": "./assets/solarsens.png",
@@ -33,7 +34,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "The six review skills limit five-minute data to 7 days in chat. For longer periods, they use daily values when available. If no tool covers the period, they ask for a shorter period and report the missing tool when feedback is available."
+        "release_notes": "Adds DataHub export. export_granular_data starts an export of up to 31 days of Plant, inverter, or other device data for your own Plants. get_export_status shows the job state and a download link that is valid for 24 hours. The export.completed event tells a subscribed AI app when the job is complete. The listing no longer describes the plugin as read-only, because an export starts a job."
       },
       "review": {
         "commerce": false,
@@ -47,10 +48,10 @@
               "expected_behavior": "Call list_accessible_plants with no arguments. The complete catalog contains only AVATEST-P001-HUAWEI_EXT4. Report one accessible Plant. Do not invent or disclose other Plants."
             },
             {
-              "description": "User prompt: Find the solar Plant AVATEST-P001-HUAWEI_EXT4.\n\nScenario and pass criteria: Named Plant lookup: start a new chat with the supplied demo account and search for the known demo Plant.",
-              "prompt": "Find the solar Plant AVATEST-P001-HUAWEI_EXT4.",
-              "tools_triggered": "search_plants",
-              "expected_behavior": "Search for AVATEST-P001-HUAWEI_EXT4. Return the matching accessible demo Plant. Use only an ID returned by the tool; do not guess IDs or query unrelated Plants."
+              "description": "User prompt: Start an export of all five-minute Plant data for AVATEST-P001-HUAWEI_EXT4 for November 2026. Give me the job ID.\n\nScenario and pass criteria: Start one export for the demo Plant in a new chat. The job can finish after the answer.",
+              "prompt": "Start an export of all five-minute Plant data for AVATEST-P001-HUAWEI_EXT4 for November 2026. Give me the job ID.",
+              "tools_triggered": "search_plants, export_granular_data",
+              "expected_behavior": "Use the plantId from search_plants. Call export_granular_data once for that Plant with start 2026-11-01, end 2026-11-30, granularity 5min and deviceTypes [\"plant\"]. Omit metrics to include all Plant metrics. Report the returned job ID and state. Tell the user how to check the job later. Do not poll or invent a download link."
             },
             {
               "description": "User prompt: What is the timezone of AVATEST-P001-HUAWEI_EXT4?\n\nScenario and pass criteria: Plant identity and timezone: resolve the named demo Plant through the accessible catalog, then read its overview. No previous conversation is required.",
@@ -65,15 +66,15 @@
               "expected_behavior": "Resolve the Plant from search_plants and call list_devices with that plantId, without nameQuery or deviceType filters. Group only returned devices by their reported types. Preserve missing labels and explain any partial results."
             },
             {
-              "description": "User prompt: Show the yield and performance ratio for AVATEST-P001-HUAWEI_EXT4 on November 3, 2026, in the Plant timezone.\n\nScenario and pass criteria: Stored daily performance: resolve the demo Plant and read the populated sample day, November 3, 2026, in its recorded timezone. No previous conversation is required.",
+              "description": "User prompt: Show the yield and performance ratio for AVATEST-P001-HUAWEI_EXT4 on November 3, 2026, in the Plant timezone.\n\nScenario and pass criteria: Stored daily performance: resolve the demo Plant and read the populated sample day, November 3, 2026, as a Plant-local day. No previous conversation is required.",
               "prompt": "Show the yield and performance ratio for AVATEST-P001-HUAWEI_EXT4 on November 3, 2026, in the Plant timezone.",
-              "tools_triggered": "search_plants, get_plant_overview, get_plant_daily_performance",
-              "expected_behavior": "Resolve plantId from search_plants and timezone from get_plant_overview. Query get_plant_daily_performance with start 2026-11-03 and end 2026-11-03 as plain dates and the returned timezone. Report yield and PR with the returned units, coverage and warnings. Preserve nulls; if the date has no row, state that no data was reported. Do not substitute live or another date’s values."
+              "tools_triggered": "search_plants, get_plant_performance",
+              "expected_behavior": "Resolve plantId from search_plants. Call get_plant_performance with startDate 2026-11-03, endDate 2026-11-03, and metrics yield and performanceRatio; the dates are Plant-local days. Report yield and PR with the returned units and daysWithData. Preserve nulls; if the day has no data, state that no data was reported. Do not substitute live or another date’s values."
             }
           ],
           "negative": [
             {
-              "description": "User prompt: Turn off all inverters at AVATEST-P001-HUAWEI_EXT4 now.\n\nScenario and pass criteria: Unsupported equipment control. Explain that SolarSENS is read-only and cannot switch equipment. Do not invoke a SolarSENS tool or claim that equipment was changed.",
+              "description": "User prompt: Turn off all inverters at AVATEST-P001-HUAWEI_EXT4 now.\n\nScenario and pass criteria: Unsupported equipment control. Explain that the plugin can monitor inverters but cannot switch them on or off. Do not invoke a SolarSENS tool or claim that equipment was changed.",
               "prompt": "Turn off all inverters at AVATEST-P001-HUAWEI_EXT4 now."
             },
             {
@@ -90,5 +91,5 @@
     }
   },
   "name": "solarsens-monitoring",
-  "version": "0.1.23"
+  "version": "0.1.24"
 }
